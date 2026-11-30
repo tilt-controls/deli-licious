@@ -1,0 +1,102 @@
+package com.pluralsight.ui;
+import java.util.*;
+
+public class UserInterface {
+    static Scanner scanner = new Scanner(System.in);
+
+    public UserInterface() {
+    }
+
+    public void runHomeScreen() {
+        int command;
+        do {
+            System.out.println();
+            System.out.println("=== Home ===");
+            System.out.println("1) New Order");
+            System.out.println("0) Exit");
+            command = promptForInt("Enter a command: ");
+
+            switch (command) {
+                case 1 -> runOrderScreen();
+
+                case 0 -> System.out.println("Good Bye!");
+
+                default -> System.out.println("Unknown Command! Try again.");
+            }
+        } while (command!=0);
+    }
+
+    public void runOrderScreen() {
+        int command;
+        do {
+            System.out.println();
+            System.out.println("=== Order ===");
+            System.out.println("1) Add Sandwich");
+            System.out.println("2) Add Drink");
+            System.out.println("3) Add Chips");
+            System.out.println("4) Checkout");
+            System.out.println("0) Cancel Order");
+            command = promptForInt("Enter a command: ");
+
+            switch (command) {
+                case 1 -> addSandwich();
+
+                case 2 -> addDrink();
+
+                case 3-> addChips();
+
+                case 4 -> checkout();
+
+                case 0 -> System.out.println("Good Bye!");
+
+                default -> System.out.println("Unknown Command! Try again.");
+            }
+        } while (command!=0);
+    }
+
+    public void addSandwich() {
+        System.out.println("TODO: Add Sandwich");
+        pressEnterToContinue();
+    }
+    public void addDrink() {
+        System.out.println("TODO: Add Drink");
+        pressEnterToContinue();
+    }
+    public void addChips() {
+        System.out.println("TODO: Add Chips");
+        pressEnterToContinue();
+    }
+    public void checkout() {
+        System.out.println("TODO: Checkout");
+        pressEnterToContinue();
+    }
+
+    public static int promptForInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number.");
+            }
+        }
+    }
+    public static String promptForString(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+            if (input.isEmpty()) {
+                System.out.println("This can't be blank.");
+            } else if (input.contains("|")) {
+                System.out.println("Please don't use the | character.");
+            } else {
+                return input;
+            }
+        }
+    }
+    public static void pressEnterToContinue() {
+        System.out.println();
+        System.out.print("Press Enter to go back to the menu...");
+        scanner.nextLine();
+    }
+}
