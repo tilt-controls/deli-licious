@@ -28,8 +28,7 @@ public class Drink {
                 ===DRINK===
                 Drink: %s
                 Size: %s
-                Price: %.2f
-                ===========""".formatted(getFlavor(), getSize(), getPrice());
+                Price: %.2f""".formatted(getFlavor(), getSize(), getPrice());
     }
 
     public BigDecimal getPrice() {

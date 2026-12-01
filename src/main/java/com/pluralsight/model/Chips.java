@@ -14,6 +14,7 @@ public class Chips {
     @Override
     public String toString() {
         return """
+               ===CHIPS===
                Chips: %s
                Price: %.2f""".formatted(chipType, price);
     }

@@ -1,4 +1,5 @@
 package com.pluralsight.ui;
+import com.pluralsight.model.Chips;
 import com.pluralsight.model.Drink;
 import com.pluralsight.model.Order;
 
@@ -49,7 +50,7 @@ public class UserInterface {
 
                 case 2 -> addDrink(order);
 
-                case 3-> addChips();
+                case 3-> addChips(order);
 
                 case 4 -> checkout();
 
@@ -78,8 +79,10 @@ public class UserInterface {
         pressEnterToContinue();
     }
 
-    public void addChips() {
-        System.out.println("TODO: Add Chips");
+    public void addChips(Order order) {
+        String chipType = promptForString("Chips type: ");
+        Chips chips = new Chips(chipType, new BigDecimal("1.50"));
+        order.addChips(chips);
         pressEnterToContinue();
     }
     public void checkout() {
