@@ -36,21 +36,24 @@ public class Sandwich{
     public BigDecimal calculateMeatAndCheese(Sandwich sandwich){
         BigDecimal total = BigDecimal.ZERO;
         for (Topping topping : sandwich.getToppings()) {
+            if (topping.getPrice4() == null) {
+                continue;
+            }
             if (sandwich.getSize() == 4) {
                 if (topping.isExtra()) {
-                    total = total.add(topping.getExtraPrice4());
+                    total = topping.getPrice4().add(topping.getExtraPrice4());
                 } else {
                     total = total.add(topping.getPrice4());
                 }
             } else if (sandwich.getSize() == 8) {
                 if  (topping.isExtra()) {
-                    total = total.add(topping.getExtraPrice8());
+                    total = topping.getPrice8().add(topping.getExtraPrice8());
                 } else {
                     total = total.add(topping.getPrice8());
                 }
             } else if (sandwich.getSize() == 12) {
                 if  (topping.isExtra()) {
-                    total = total.add(topping.getExtraPrice12());
+                    total = topping.getPrice12().add(topping.getExtraPrice12());
                 } else  {
                     total = total.add(topping.getPrice12());
                 }
