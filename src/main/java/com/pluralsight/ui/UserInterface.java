@@ -1,8 +1,5 @@
 package com.pluralsight.ui;
-import com.pluralsight.model.Chips;
-import com.pluralsight.model.Drink;
-import com.pluralsight.model.Order;
-import com.pluralsight.model.Sandwich;
+import com.pluralsight.model.*;
 
 import java.math.BigDecimal;
 import java.util.*;
@@ -62,6 +59,23 @@ public class UserInterface {
         } while (command!=0);
     }
 
+    // SANDWICH SCREEN OPTIONS
+    public void runSandwichSizeScreen(Sandwich sandwich) {
+        int command;
+        do {
+            System.out.println();
+            System.out.println("=== Size ===");
+            System.out.println("1) 4\"");
+            System.out.println("2) 8\"");
+            System.out.println("3) 12\"");
+            command = promptForInt("Enter command number: ");
+         switch (command) {
+            case 1 -> sandwich.setSize("4");
+            case 2 -> sandwich.setSize("8");
+            case 3 -> sandwich.setSize("12");
+            default -> System.out.println("Unknown Command! Try again.");
+        } } while (command < 1 || command > 3);
+    }
     public void runBreadScreen(Sandwich sandwich) {
         int command;
         do {
@@ -81,8 +95,10 @@ public class UserInterface {
         }} while (command < 1 || command > 4);
     }
 
+
     public void addSandwich(Order order) {
         Sandwich sandwich = new Sandwich();
+        runSandwichSizeScreen(sandwich);
         runBreadScreen(sandwich);
         pressEnterToContinue();
     }

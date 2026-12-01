@@ -5,14 +5,14 @@ import java.util.ArrayList;
 
 public class Sandwich{
     private String breadType;
-    private String breadSize;
+    private String size;
     private ArrayList<Topping> toppings;
     private boolean isToasted;
     private BigDecimal price;
 
     public Sandwich(String breadType, String size, ArrayList<Topping> toppings, boolean isToasted, BigDecimal price) {
         this.breadType = breadType;
-        this.breadSize = size;
+        this.size = size;
         this.toppings = toppings;
         this.isToasted = isToasted;
         this.price = price;
@@ -33,11 +33,11 @@ public class Sandwich{
     }
 
     public String getSize() {
-        return breadSize;
+        return size;
     }
 
     public void setSize(String size) {
-        this.breadSize = size;
+        this.size = size;
     }
 
     public ArrayList<Topping> getToppings() {
