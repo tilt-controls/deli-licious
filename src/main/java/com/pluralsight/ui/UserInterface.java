@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 import com.pluralsight.model.Chips;
 import com.pluralsight.model.Drink;
 import com.pluralsight.model.Order;
+import com.pluralsight.model.Sandwich;
 
 import java.math.BigDecimal;
 import java.util.*;
@@ -46,7 +47,7 @@ public class UserInterface {
             command = promptForInt("Enter a command: ");
 
             switch (command) {
-                case 1 -> addSandwich();
+                case 1 -> addSandwich(order);
 
                 case 2 -> addDrink(order);
 
@@ -61,17 +62,37 @@ public class UserInterface {
         } while (command!=0);
     }
 
-    public void addSandwich() {
-        System.out.println("TODO: Add Sandwich");
+    public void runBreadScreen(Sandwich sandwich) {
+        int command;
+        do {
+            System.out.println();
+            System.out.println("=== Bread ===");
+            System.out.println("1) White");
+            System.out.println("2) Wheat");
+            System.out.println("3) Rye");
+            System.out.println("4) Wrap");
+            command = promptForInt("Enter number: ");
+        switch (command) {
+            case 1 -> sandwich.setBreadType("White");
+            case 2 -> sandwich.setBreadType("Wheat");
+            case 3 -> sandwich.setBreadType("Rye");
+            case 4 -> sandwich.setBreadType("Wrap");
+            default -> System.out.println("Unknown Command! Try again.");
+        }} while (command < 1 || command > 4);
+    }
+
+    public void addSandwich(Order order) {
+        Sandwich sandwich = new Sandwich();
+        runBreadScreen(sandwich);
         pressEnterToContinue();
     }
+
     public void addDrink(Order order) {
         String drinkSize = promptForString("Drink size: ");
         while (!drinkSize.equalsIgnoreCase("small") && !drinkSize.equalsIgnoreCase("medium") && !drinkSize.equalsIgnoreCase("large")) {
                 System.out.println("Invalid drink size! Try again.");
                 drinkSize = promptForString("Drink size: ");
         }
-
         String drinkFlavor = promptForString("Drink flavor: ");
         Drink drink = new Drink(drinkSize, drinkFlavor);
         order.addDrink(drink);
@@ -85,6 +106,7 @@ public class UserInterface {
         order.addChips(chips);
         pressEnterToContinue();
     }
+
     public void checkout() {
         System.out.println("TODO: Checkout");
         pressEnterToContinue();

@@ -18,6 +18,8 @@ public class Sandwich{
         this.price = price;
     }
 
+    public Sandwich() {}
+
     public void addTopping(Topping topping){
         this.toppings.add(topping);
     }
