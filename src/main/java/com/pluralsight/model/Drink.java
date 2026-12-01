@@ -8,8 +8,8 @@ public class Drink {
     private BigDecimal price;
 
     public Drink(String size, String flavor) {
-        this.drinkSize = size;
-        this.flavor = flavor;
+        this.drinkSize = size.trim();
+        this.flavor = flavor.trim();
 
         if (size.equalsIgnoreCase("small")) {
             this.price = new BigDecimal("2.00");
@@ -18,10 +18,19 @@ public class Drink {
         } else if (size.equalsIgnoreCase("large")) {
             this.price = new BigDecimal("3.00");
         } else {
-            throw new IllegalArgumentException("Invalid drink size");
+            this.price = new BigDecimal("0.00");
         }
     }
 
+    @Override
+    public String toString() {
+        return """
+                ===DRINK===
+                Drink: %s
+                Size: %s
+                Price: %.2f
+                ===========""".formatted(getFlavor(), getSize(), getPrice());
+    }
 
     public BigDecimal getPrice() {
         return price;

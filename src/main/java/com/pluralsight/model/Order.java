@@ -13,9 +13,17 @@ public class Order {
     public Order() {
     }
 
+    public void displayOrder() {
+        System.out.println("===Your Items===");
+        sandwiches.forEach(System.out::println);
+        chips.forEach(System.out::println);
+        drinks.forEach(System.out::println);
+    }
+
     public BigDecimal getTotal() {
         return total;
     }
+
     public BigDecimal calculateTotal() {
         BigDecimal drinksTotal = drinks.stream()
                 .map(Drink::getPrice)

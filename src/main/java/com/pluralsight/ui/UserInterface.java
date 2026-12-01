@@ -41,6 +41,7 @@ public class UserInterface {
             System.out.println("3) Add Chips");
             System.out.println("4) Checkout");
             System.out.println("0) Cancel Order");
+            order.displayOrder();
             command = promptForInt("Enter a command: ");
 
             switch (command) {
@@ -64,11 +65,16 @@ public class UserInterface {
         pressEnterToContinue();
     }
     public void addDrink(Order order) {
-        System.out.println("TODO: Add Drink");
         String drinkSize = promptForString("Drink size: ");
-        String drinkName = promptForString("Drink flavor: ");
-        Drink drink = new Drink(drinkName, drinkSize);
+        while (!drinkSize.equalsIgnoreCase("small") && !drinkSize.equalsIgnoreCase("medium") && !drinkSize.equalsIgnoreCase("large")) {
+                System.out.println("Invalid drink size! Try again.");
+                drinkSize = promptForString("Drink size: ");
+        }
+
+        String drinkFlavor = promptForString("Drink flavor: ");
+        Drink drink = new Drink(drinkSize, drinkFlavor);
         order.addDrink(drink);
+        System.out.println("Drink added successfully!");
         pressEnterToContinue();
     }
 
