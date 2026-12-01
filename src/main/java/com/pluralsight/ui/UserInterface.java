@@ -1,4 +1,8 @@
 package com.pluralsight.ui;
+import com.pluralsight.model.Drink;
+import com.pluralsight.model.Order;
+
+import java.math.BigDecimal;
 import java.util.*;
 
 public class UserInterface {
@@ -28,6 +32,7 @@ public class UserInterface {
 
     public void runOrderScreen() {
         int command;
+        Order order = new Order();
         do {
             System.out.println();
             System.out.println("=== Order ===");
@@ -41,7 +46,7 @@ public class UserInterface {
             switch (command) {
                 case 1 -> addSandwich();
 
-                case 2 -> addDrink();
+                case 2 -> addDrink(order);
 
                 case 3-> addChips();
 
@@ -58,8 +63,12 @@ public class UserInterface {
         System.out.println("TODO: Add Sandwich");
         pressEnterToContinue();
     }
-    public void addDrink() {
+    public void addDrink(Order order) {
         System.out.println("TODO: Add Drink");
+        String drinkSize = promptForString("Drink size: ");
+        String drinkName = promptForString("Drink flavor: ");
+        Drink drink = new Drink(drinkName, drinkSize);
+        order.addDrink(drink);
         pressEnterToContinue();
     }
     public void addChips() {
