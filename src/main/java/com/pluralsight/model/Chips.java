@@ -11,6 +11,13 @@ public class Chips {
         this.price = price;
     }
 
+    @Override
+    public String toString() {
+        return """
+               Chips: %s
+               Price: %.2f""".formatted(chipType, price);
+    }
+
     public String getType() {
         return chipType;
     }
