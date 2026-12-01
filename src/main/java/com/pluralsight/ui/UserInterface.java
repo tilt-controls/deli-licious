@@ -70,9 +70,9 @@ public class UserInterface {
             System.out.println("3) 12\"");
             command = promptForInt("Enter command number: ");
          switch (command) {
-            case 1 -> sandwich.setSize("4");
-            case 2 -> sandwich.setSize("8");
-            case 3 -> sandwich.setSize("12");
+            case 1 -> sandwich.setSize(4);
+            case 2 -> sandwich.setSize(8);
+            case 3 -> sandwich.setSize(12);
             default -> System.out.println("Unknown Command! Try again.");
         } } while (command < 1 || command > 3);
     }
@@ -94,6 +94,24 @@ public class UserInterface {
             default -> System.out.println("Unknown Command! Try again.");
         }} while (command < 1 || command > 4);
     }
+//    public void runToppingScreen(Sandwich sandwich) {
+//        int command;
+//        do {
+//            System.out.println();
+//            System.out.println("=== Meat ===");
+//            System.out.println("1) Steak");
+//            System.out.println("2) Ham");
+//            System.out.println("3) Salami");
+//            System.out.println("4) Roast Beef");
+//            System.out.println("5) Chicken");
+//            System.out.println("6) Bacon");
+//            command = promptForInt("Enter number: ");
+//
+//            boolean extraMeat = promptForBoolean("Would you like extra meat? (y/n): ");
+//
+//        switch (command) {
+//        }}
+//    }
 
 
     public void addSandwich(Order order) {
@@ -148,6 +166,22 @@ public class UserInterface {
                 System.out.println("Please don't use the | character.");
             } else {
                 return input;
+            }
+        }
+    }
+    public static boolean promptForBoolean(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+            if (input.equalsIgnoreCase("y")) {
+                return true;
+            }
+            if (input.isEmpty()) {
+                System.out.println("This can't be blank.");
+            } else if (input.contains("|")) {
+                System.out.println("Please don't use the | character.");
+            } else {
+                return false;
             }
         }
     }

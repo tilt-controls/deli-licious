@@ -5,12 +5,13 @@ import java.util.ArrayList;
 
 public class Sandwich{
     private String breadType;
-    private String size;
+    private int size;
     private ArrayList<Topping> toppings;
     private boolean isToasted;
     private BigDecimal price;
 
-    public Sandwich(String breadType, String size, ArrayList<Topping> toppings, boolean isToasted, BigDecimal price) {
+
+    public Sandwich(String breadType, int size, ArrayList<Topping> toppings, boolean isToasted, BigDecimal price) {
         this.breadType = breadType;
         this.size = size;
         this.toppings = toppings;
@@ -19,6 +20,44 @@ public class Sandwich{
     }
 
     public Sandwich() {}
+
+    public BigDecimal calculatePrice(Sandwich sandwich){
+        BigDecimal sandwichPrice = BigDecimal.ZERO;
+        if (sandwich.getSize() == 4) {
+            sandwichPrice = new BigDecimal("5.50");
+        } else if (sandwich.getSize() == 8) {
+            sandwichPrice = new BigDecimal("7.00");
+        } else {
+            sandwichPrice = new BigDecimal("8.50");
+        }
+        return sandwichPrice = sandwichPrice.add(calculateMeatAndCheese(sandwich));
+    }
+
+    public BigDecimal calculateMeatAndCheese(Sandwich sandwich){
+        BigDecimal total = BigDecimal.ZERO;
+        for (Topping topping : sandwich.getToppings()) {
+            if (sandwich.getSize() == 4) {
+                if (topping.isExtra()) {
+                    total = total.add(topping.getExtraPrice4());
+                } else {
+                    total = total.add(topping.getPrice4());
+                }
+            } else if (sandwich.getSize() == 8) {
+                if  (topping.isExtra()) {
+                    total = total.add(topping.getExtraPrice8());
+                } else {
+                    total = total.add(topping.getPrice8());
+                }
+            } else if (sandwich.getSize() == 12) {
+                if  (topping.isExtra()) {
+                    total = total.add(topping.getExtraPrice12());
+                } else  {
+                    total = total.add(topping.getPrice12());
+                }
+            }
+        } return total;
+    }
+
 
     public void addTopping(Topping topping){
         this.toppings.add(topping);
@@ -32,11 +71,11 @@ public class Sandwich{
         this.breadType = breadType;
     }
 
-    public String getSize() {
+    public int getSize() {
         return size;
     }
 
-    public void setSize(String size) {
+    public void setSize(int size) {
         this.size = size;
     }
 

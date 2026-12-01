@@ -1,39 +1,68 @@
 package com.pluralsight.model;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Topping {
-    private String toppingType;
     private String toppingName;
-    private BigDecimal price;
+    private BigDecimal price4;
+    private BigDecimal price8;
+    private BigDecimal price12;
+    private BigDecimal extraPrice4;
+    private BigDecimal extraPrice8;
+    private BigDecimal extraPrice12;
+    private boolean isExtra;
 
-    public Topping(String toppingType, String toppingName, BigDecimal price) {
-        this.toppingType = toppingType;
+    public Topping(String toppingName, BigDecimal price4, BigDecimal price8, BigDecimal price12, BigDecimal extraPrice4, BigDecimal extraPrice8, BigDecimal extraPrice12) {
         this.toppingName = toppingName;
-        this.price = price;
+        this.price4 = price4;
+        this.price8 = price8;
+        this.price12 = price12;
+        this.extraPrice4 = extraPrice4;
+        this.extraPrice8 = extraPrice8;
+        this.extraPrice12 = extraPrice12;
     }
 
-    public String getToppingType() {
-        return toppingType;
+    public boolean isExtra() {
+        return isExtra;
     }
 
-    public void setToppingType(String toppingType) {
-        this.toppingType = toppingType;
+    public void setExtra(boolean extra) {
+        isExtra = extra;
+    }
+
+    public Topping(String name) {
+        this.toppingName = name;
     }
 
     public String getToppingName() {
         return toppingName;
     }
 
-    public void setToppingName(String toppingName) {
-        this.toppingName = toppingName;
+    public BigDecimal getPrice4() {
+        return price4;
     }
 
-    public BigDecimal getPrice() {
-        return price;
+    public BigDecimal getPrice8() {
+        return price8;
     }
 
-    public void setPrice(BigDecimal price) {
-        this.price = price;
+    public BigDecimal getPrice12() {
+        return price12;
+    }
+
+    public BigDecimal getExtraPrice4() {
+        return extraPrice4;
+    }
+
+    public BigDecimal getExtraPrice8() {
+        return extraPrice8;
+    }
+
+    public BigDecimal getExtraPrice12() {
+        return extraPrice12;
     }
 }
+
+
