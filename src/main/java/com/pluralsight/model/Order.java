@@ -1,13 +1,35 @@
 package com.pluralsight.model;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Order {
-    private ArrayList<Drink> drinks = new ArrayList<>();
-    private ArrayList<Sandwich> sandwiches = new ArrayList<>();
-    private ArrayList<Chips> chips = new ArrayList<>();
+    private List<Drink> drinks = new ArrayList<>();
+    private List<Sandwich> sandwiches = new ArrayList<>();
+    private List<Chips> chips = new ArrayList<>();
+    private BigDecimal total;
 
     public Order() {
+    }
+
+    public BigDecimal getTotal() {
+        return total;
+    }
+    public BigDecimal calculateTotal() {
+        BigDecimal drinksTotal = drinks.stream()
+                .map(Drink::getPrice)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        BigDecimal sandwichTotal = sandwiches.stream()
+                .map(Sandwich::getPrice)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        BigDecimal chipsTotal = chips.stream()
+                .map(Chips::getPrice)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        return drinksTotal.add(sandwichTotal.add(chipsTotal));
     }
 
     public void addDrink(Drink drink){

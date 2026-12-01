@@ -71,6 +71,7 @@ public class UserInterface {
         order.addDrink(drink);
         pressEnterToContinue();
     }
+
     public void addChips() {
         System.out.println("TODO: Add Chips");
         pressEnterToContinue();

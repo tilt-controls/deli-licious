@@ -10,7 +10,18 @@ public class Drink {
     public Drink(String size, String flavor) {
         this.drinkSize = size;
         this.flavor = flavor;
+
+        if (size.equalsIgnoreCase("small")) {
+            this.price = new BigDecimal("2.00");
+        } else if (size.equalsIgnoreCase("medium")) {
+            this.price = new BigDecimal("2.50");
+        } else if (size.equalsIgnoreCase("large")) {
+            this.price = new BigDecimal("3.00");
+        } else {
+            throw new IllegalArgumentException("Invalid drink size");
+        }
     }
+
 
     public BigDecimal getPrice() {
         return price;
