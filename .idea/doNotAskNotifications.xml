@@ -5,6 +5,7 @@
       <map>
         <entry key="git.push.result" value="" />
         <entry key="git.stage.commit.successful" value="" />
+        <entry key="vcs.commit.checks.failed" value="Commit and push checks failed" />
       </map>
     </option>
   </component>

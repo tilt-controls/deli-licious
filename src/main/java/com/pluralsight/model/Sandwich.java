@@ -19,7 +19,9 @@ public class Sandwich{
         this.price = price;
     }
 
-    public Sandwich() {}
+    public Sandwich() {
+        this.toppings = new ArrayList<>();
+    }
 
     public BigDecimal calculateTotal(Sandwich sandwich){
         BigDecimal sandwichPrice = BigDecimal.ZERO;
@@ -30,7 +32,7 @@ public class Sandwich{
         } else {
             sandwichPrice = new BigDecimal("8.50");
         }
-        return sandwichPrice = sandwichPrice.add(calculateMeatAndCheese(sandwich));
+        return sandwichPrice.add(calculateMeatAndCheese(sandwich));
     }
 
     public BigDecimal calculateMeatAndCheese(Sandwich sandwich){
@@ -41,19 +43,19 @@ public class Sandwich{
             }
             if (sandwich.getSize() == 4) {
                 if (topping.isExtra()) {
-                    total = topping.getPrice4().add(topping.getExtraPrice4());
+                    total = total.add(topping.getPrice4().add(topping.getExtraPrice4()));
                 } else {
                     total = total.add(topping.getPrice4());
                 }
             } else if (sandwich.getSize() == 8) {
                 if  (topping.isExtra()) {
-                    total = topping.getPrice8().add(topping.getExtraPrice8());
+                    total = total.add(topping.getPrice8().add(topping.getExtraPrice8()));
                 } else {
                     total = total.add(topping.getPrice8());
                 }
             } else if (sandwich.getSize() == 12) {
                 if  (topping.isExtra()) {
-                    total = topping.getPrice12().add(topping.getExtraPrice12());
+                    total = total.add(topping.getPrice12().add(topping.getExtraPrice12()));
                 } else  {
                     total = total.add(topping.getPrice12());
                 }
@@ -104,5 +106,16 @@ public class Sandwich{
 
     public void setPrice(BigDecimal price) {
         this.price = price;
+    }
+
+    @Override
+    public String toString() {
+        return "Sandwich{" +
+                "breadType='" + breadType + '\'' +
+                ", size=" + size +
+                ", toppings=" + toppings +
+                ", isToasted=" + isToasted +
+                ", price=" + price +
+                '}';
     }
 }

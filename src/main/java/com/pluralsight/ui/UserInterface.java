@@ -6,10 +6,12 @@ import java.util.*;
 
 public class UserInterface {
     static Scanner scanner = new Scanner(System.in);
+    static AllToppings allToppings = new AllToppings();
 
     public UserInterface() {
     }
 
+    // MAIN MENUS
     public void runHomeScreen() {
         int command;
         do {
@@ -28,7 +30,6 @@ public class UserInterface {
             }
         } while (command!=0);
     }
-
     public void runOrderScreen() {
         int command;
         Order order = new Order();
@@ -44,11 +45,11 @@ public class UserInterface {
             command = promptForInt("Enter a command: ");
 
             switch (command) {
-                case 1 -> addSandwich(order);
+                case 1 -> runSandwichScreen(order);
 
-                case 2 -> addDrink(order);
+                case 2 -> runDrinkScreen(order);
 
-                case 3-> addChips(order);
+                case 3-> runChipsScreen(order);
 
                 case 4 -> checkout();
 
@@ -92,10 +93,10 @@ public class UserInterface {
             case 3 -> sandwich.setBreadType("Rye");
             case 4 -> sandwich.setBreadType("Wrap");
             default -> System.out.println("Unknown Command! Try again.");
-        }} while (command < 1 || command > 4);
+        }
+        } while (command < 1 || command > 4);
     }
-    public void runMeatsAndCheeseScreen(Sandwich sandwich) {
-        AllToppings allToppings = new AllToppings();
+    public void runMeatsScreen(Sandwich sandwich) {
         boolean isExtra;
         int command;
         do {
@@ -107,47 +108,133 @@ public class UserInterface {
             System.out.println("4) Roast Beef");
             System.out.println("5) Chicken");
             System.out.println("6) Bacon");
+            System.out.println("0) Continue to Cheeses");
             command = promptForInt("Enter number: ");
-            isExtra = promptForBoolean("Would you like extra? (y/n): ");
-            switch (command) {
-                case 1 -> sandwich.addTopping(allToppings.getMeats().get(0));
-                case 2 -> sandwich.addTopping(allToppings.getMeats().get(1));
-                case 3 -> sandwich.addTopping(allToppings.getMeats().get(2));
-                case 4 -> sandwich.addTopping(allToppings.getMeats().get(3));
-                case 5 -> sandwich.addTopping(allToppings.getMeats().get(4));
-                case 6 -> sandwich.addTopping(allToppings.getMeats().get(5));
-                default -> System.out.println("Unknown Command! Try again.");
+            if (command == 0) {
+                break;
             }
-        } while (command < 1 || command > 6);
+            sandwich.addTopping(allToppings.getMeats().get(command-1));
+            if (command!=0) {
+                isExtra = promptForBoolean("Would you like extra? (y/n): ");
+                if (isExtra) {
+                    allToppings.getMeats().get(command - 1).setExtra(isExtra);
+                } else {
+                    allToppings.getMeats().get(command - 1).setExtra(false);
+                }
+            }
+        } while (command!=0);
     }
-//    public void runToppingScreen(Sandwich sandwich) {
-//        int command;
-//        do {
-//            System.out.println();
-//            System.out.println("=== Meat ===");
-//            System.out.println("1) Steak");
-//            System.out.println("2) Ham");
-//            System.out.println("3) Salami");
-//            System.out.println("4) Roast Beef");
-//            System.out.println("5) Chicken");
-//            System.out.println("6) Bacon");
-//            command = promptForInt("Enter number: ");
-//
-//            boolean extraMeat = promptForBoolean("Would you like extra meat? (y/n): ");
-//
-//        switch (command) {
-//        }}
-//    }
+    public void runCheeseScreen(Sandwich sandwich) {
+        boolean isExtra;
+        int command;
+        do {
+            System.out.println();
+            System.out.println("=== Cheeses ===");
+            System.out.println("1) American");
+            System.out.println("2) Provolone");
+            System.out.println("3) Cheddar");
+            System.out.println("4) Swiss");
+            System.out.println("0) Continue to Toppings");
+            command = promptForInt("Enter number: ");
+            if (command == 0) {
+                break;
+            }
+            isExtra = promptForBoolean("Would you like extra? (y/n): ");
+            sandwich.addTopping(allToppings.getCheeses().get(command-1));
+            if (isExtra) {
+                allToppings.getCheeses().get(command-1).setExtra(isExtra);
+            } else {
+                allToppings.getCheeses().get(command-1).setExtra(false);
+            }
+        } while (command!=0);
+    }
+    public void runRegularToppingsScreen(Sandwich sandwich) {
+        int command;
+        do {
+            System.out.println();
+            System.out.println("=== Regular Toppings ===");
+            System.out.println("1) Lettuce");
+            System.out.println("2) Peppers");
+            System.out.println("3) Onions");
+            System.out.println("4) Tomatoes");
+            System.out.println("5) Jalapenos");
+            System.out.println("6) Cucumbers");
+            System.out.println("7) Pickles");
+            System.out.println("8) Guacamole");
+            System.out.println("9) Mushrooms");
+            System.out.println("0) Continue to Sauces");
+            command = promptForInt("Enter number: ");
 
+            if (command >= 1 && command <= 9) {
+                sandwich.addTopping(allToppings.getRegularToppings().get(command-1));
+            } else if (command!=0) {
+                System.out.println("Unknown Command! Try again.");
+            }
+        } while (command != 0);
+    }
+    public void runSaucesScreen(Sandwich sandwich) {
+        int command;
+        do {
+            System.out.println();
+            System.out.println("=== Sauces ===");
+            System.out.println("1) Mayo");
+            System.out.println("2) Mustard");
+            System.out.println("3) Ketchup");
+            System.out.println("4) Italian");
+            System.out.println("5) Thousand Island");
+            System.out.println("6) Vinaigrette");
+            System.out.println("0) Continue to Toasted Options");
 
-    public void addSandwich(Order order) {
-        Sandwich sandwich = new Sandwich();
-        runSandwichSizeScreen(sandwich);
-        runBreadScreen(sandwich);
+            command = promptForInt("Enter number: ");
+
+            if (command >= 1 && command <= 6) {
+                sandwich.addTopping(allToppings.getSauces().get(command-1));
+            } else if (command!=0) {
+                System.out.println("Unknown Command! Try again.");
+            }
+        } while (command != 0);
+    }
+    public void runToastedScreen(Sandwich sandwich) {
+        System.out.println("=== Toasted ===");
+        boolean isToasted = promptForBoolean("Would you like the sandwich toasted? (y/n): ");
+        sandwich.setToasted(isToasted);
+        System.out.println(sandwich.isToasted());
         pressEnterToContinue();
     }
 
-    public void addDrink(Order order) {
+    // ORDER ITEMS
+    public void runSandwichScreen(Order order) {
+        Sandwich sandwich = new Sandwich();
+
+        // Sandwich size
+        runSandwichSizeScreen(sandwich);
+        pressEnterToContinue();
+
+        // Sandwich bread
+        runBreadScreen(sandwich);
+        pressEnterToContinue();
+
+        // Sandwich meat
+        runMeatsScreen(sandwich);
+        pressEnterToContinue();
+
+        // Sandwich cheese
+        runCheeseScreen(sandwich);
+        pressEnterToContinue();
+
+        // Sandwich toppings
+        runRegularToppingsScreen(sandwich);
+        pressEnterToContinue();
+
+        // Sandwich sauces
+        runSaucesScreen(sandwich);
+        pressEnterToContinue();
+
+        // Sandwich toasted
+        runToastedScreen(sandwich);
+        order.addSandwich(sandwich);
+    }
+    public void runDrinkScreen(Order order) {
         String drinkSize = promptForString("Drink size: ");
         while (!drinkSize.equalsIgnoreCase("small") && !drinkSize.equalsIgnoreCase("medium") && !drinkSize.equalsIgnoreCase("large")) {
                 System.out.println("Invalid drink size! Try again.");
@@ -159,19 +246,20 @@ public class UserInterface {
         System.out.println("Drink added successfully!");
         pressEnterToContinue();
     }
-
-    public void addChips(Order order) {
+    public void runChipsScreen(Order order) {
         String chipType = promptForString("Chips type: ");
         Chips chips = new Chips(chipType, new BigDecimal("1.50"));
         order.addChips(chips);
         pressEnterToContinue();
     }
 
+    // FINALIZE ORDER
     public void checkout() {
         System.out.println("TODO: Checkout");
         pressEnterToContinue();
     }
 
+    // MISCELLANEOUS
     public static int promptForInt(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -213,7 +301,7 @@ public class UserInterface {
     }
     public static void pressEnterToContinue() {
         System.out.println();
-        System.out.print("Press Enter to go back to the menu...");
+        System.out.print("Press Enter to continue...");
         scanner.nextLine();
     }
 }

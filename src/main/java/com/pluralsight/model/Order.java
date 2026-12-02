@@ -44,7 +44,7 @@ public class Order {
         this.drinks.add(drink);
     }
 
-    public void  addSandwich(Sandwich sandwich){
+    public void addSandwich(Sandwich sandwich){
         this.sandwiches.add(sandwich);
     }
 
