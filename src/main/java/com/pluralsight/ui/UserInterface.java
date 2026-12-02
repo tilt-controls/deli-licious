@@ -198,8 +198,23 @@ public class UserInterface {
         System.out.println("=== Toasted ===");
         boolean isToasted = promptForBoolean("Would you like the sandwich toasted? (y/n): ");
         sandwich.setToasted(isToasted);
-        System.out.println(sandwich.isToasted());
-        pressEnterToContinue();
+        System.out.println("One question left!");
+    }
+    public void runSidesScreen(Sandwich sandwich) {
+        int command;
+        do {
+            System.out.println("=== Sides ===");
+            System.out.println("1) Au Jus");
+            System.out.println("2) Sauce");
+            System.out.println("0) Finalize Sandwich");
+            command = promptForInt("Enter number: ");
+
+            if (command >= 1 && command <= 2) {
+                sandwich.addTopping(allToppings.getSides().get(command-1));
+            } else if (command!=0) {
+                System.out.println("Unknown Command! Try again.");
+            }
+        } while (command!=0);
     }
 
     // ORDER ITEMS
@@ -232,6 +247,10 @@ public class UserInterface {
 
         // Sandwich toasted
         runToastedScreen(sandwich);
+        pressEnterToContinue();
+
+        // Sandwich sides
+        runSidesScreen(sandwich);
         order.addSandwich(sandwich);
     }
     public void runDrinkScreen(Order order) {
