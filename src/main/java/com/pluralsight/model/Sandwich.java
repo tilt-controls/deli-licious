@@ -21,7 +21,7 @@ public class Sandwich{
 
     public Sandwich() {}
 
-    public BigDecimal calculatePrice(Sandwich sandwich){
+    public BigDecimal calculateTotal(Sandwich sandwich){
         BigDecimal sandwichPrice = BigDecimal.ZERO;
         if (sandwich.getSize() == 4) {
             sandwichPrice = new BigDecimal("5.50");

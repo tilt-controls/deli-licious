@@ -94,6 +94,32 @@ public class UserInterface {
             default -> System.out.println("Unknown Command! Try again.");
         }} while (command < 1 || command > 4);
     }
+    public void runMeatsAndCheeseScreen(Sandwich sandwich) {
+        AllToppings allToppings = new AllToppings();
+        boolean isExtra;
+        int command;
+        do {
+            System.out.println();
+            System.out.println("=== Meats ===");
+            System.out.println("1) Steak");
+            System.out.println("2) Ham");
+            System.out.println("3) Salami");
+            System.out.println("4) Roast Beef");
+            System.out.println("5) Chicken");
+            System.out.println("6) Bacon");
+            command = promptForInt("Enter number: ");
+            isExtra = promptForBoolean("Would you like extra? (y/n): ");
+            switch (command) {
+                case 1 -> sandwich.addTopping(allToppings.getMeats().get(0));
+                case 2 -> sandwich.addTopping(allToppings.getMeats().get(1));
+                case 3 -> sandwich.addTopping(allToppings.getMeats().get(2));
+                case 4 -> sandwich.addTopping(allToppings.getMeats().get(3));
+                case 5 -> sandwich.addTopping(allToppings.getMeats().get(4));
+                case 6 -> sandwich.addTopping(allToppings.getMeats().get(5));
+                default -> System.out.println("Unknown Command! Try again.");
+            }
+        } while (command < 1 || command > 6);
+    }
 //    public void runToppingScreen(Sandwich sandwich) {
 //        int command;
 //        do {
