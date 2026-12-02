@@ -64,6 +64,11 @@ public class Topping {
         return extraPrice12;
     }
 
+    @Override
+    public String toString() {
+        return toppingName;
+    }
+
 }
 
 

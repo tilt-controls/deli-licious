@@ -9,6 +9,7 @@ public class Sandwich{
     private ArrayList<Topping> toppings;
     private boolean isToasted;
     private BigDecimal price;
+    private ArrayList<Topping> sides;
 
 
     public Sandwich(String breadType, int size, ArrayList<Topping> toppings, boolean isToasted, BigDecimal price) {
@@ -17,10 +18,12 @@ public class Sandwich{
         this.toppings = toppings;
         this.isToasted = isToasted;
         this.price = price;
+        this.sides = new ArrayList<>();
     }
 
     public Sandwich() {
         this.toppings = new ArrayList<>();
+        this.sides = new ArrayList<>();
     }
 
     public BigDecimal calculateTotal(Sandwich sandwich){
@@ -34,7 +37,6 @@ public class Sandwich{
         }
         return sandwichPrice.add(calculateMeatAndCheese(sandwich));
     }
-
     public BigDecimal calculateMeatAndCheese(Sandwich sandwich){
         BigDecimal total = BigDecimal.ZERO;
         for (Topping topping : sandwich.getToppings()) {
@@ -101,21 +103,34 @@ public class Sandwich{
     }
 
     public BigDecimal getPrice() {
-        return price;
+        return calculateTotal(this);
     }
 
     public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
+    public void addSide(Topping topping){
+        this.sides.add(topping);
+    }
+
+
     @Override
     public String toString() {
-        return "Sandwich{" +
-                "breadType='" + breadType + '\'' +
-                ", size=" + size +
-                ", toppings=" + toppings +
-                ", isToasted=" + isToasted +
-                ", price=" + price +
-                '}';
+        return """
+            ---SANDWICH---
+            Bread: %s
+            Size: %d"
+            Toasted: %s
+            Toppings: %s
+            Sides: %s
+            Price: $%.2f""".formatted(
+                breadType,
+                size,
+                isToasted ? "Yes" : "No",
+                toppings,
+                sides,
+                getPrice()
+        );
     }
 }

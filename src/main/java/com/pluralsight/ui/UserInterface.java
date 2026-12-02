@@ -210,7 +210,7 @@ public class UserInterface {
             command = promptForInt("Enter number: ");
 
             if (command >= 1 && command <= 2) {
-                sandwich.addTopping(allToppings.getSides().get(command-1));
+                sandwich.addSide(allToppings.getSides().get(command-1));
             } else if (command!=0) {
                 System.out.println("Unknown Command! Try again.");
             }

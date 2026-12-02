@@ -25,7 +25,7 @@ public class Drink {
     @Override
     public String toString() {
         return """
-                ===DRINK===
+                ---DRINK---
                 Drink: %s
                 Size: %s
                 Price: %.2f""".formatted(getFlavor(), getSize(), getPrice());
