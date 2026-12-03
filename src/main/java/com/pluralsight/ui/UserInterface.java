@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 import com.pluralsight.model.*;
 
 import java.math.BigDecimal;
+import java.sql.SQLOutput;
 import java.util.*;
 
 public class UserInterface {
@@ -51,7 +52,7 @@ public class UserInterface {
 
                 case 3-> runChipsScreen(order);
 
-                case 4 -> checkout();
+                case 4 -> runCheckoutScreen(order);
 
                 case 0 -> System.out.println("Good Bye!");
 
@@ -228,27 +229,21 @@ public class UserInterface {
 
         // Sandwich size
         runSandwichSizeScreen(sandwich);
-        pressEnterToContinue();
 
         // Sandwich bread
         runBreadScreen(sandwich);
-        pressEnterToContinue();
 
         // Sandwich meat
         runMeatsScreen(sandwich);
-        pressEnterToContinue();
 
         // Sandwich cheese
         runCheeseScreen(sandwich);
-        pressEnterToContinue();
 
         // Sandwich toppings
         runRegularToppingsScreen(sandwich);
-        pressEnterToContinue();
 
         // Sandwich sauces
         runSaucesScreen(sandwich);
-        pressEnterToContinue();
 
         // Sandwich toasted
         runToastedScreen(sandwich);
@@ -278,9 +273,18 @@ public class UserInterface {
     }
 
     // FINALIZE ORDER
-    public void checkout() {
-        System.out.println("TODO: Checkout");
-        pressEnterToContinue();
+    public void runCheckoutScreen(Order order) {
+        System.out.println("=== Order ===");
+        order.displayOrder();
+        System.out.println("TOTAL: $" + order.calculateTotal());
+        boolean confirmOrCancel = promptForBoolean("Confirm or Cancel? (y/n): ");
+        if (confirmOrCancel) {
+            System.out.println("Confirmed!");
+            runHomeScreen();
+        } else {
+            System.out.println("Cancelled!");
+            runHomeScreen();
+        }
     }
 
     // MISCELLANEOUS
