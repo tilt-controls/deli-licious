@@ -20,9 +20,6 @@ public class Order {
         drinks.forEach(System.out::println);
     }
 
-    public BigDecimal getTotal() {
-        return total;
-    }
     public BigDecimal calculateTotal() {
         BigDecimal drinksTotal = drinks.stream()
                 .map(Drink::getPrice)
