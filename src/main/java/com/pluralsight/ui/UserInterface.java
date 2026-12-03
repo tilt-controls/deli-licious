@@ -3,7 +3,6 @@ import com.pluralsight.data.ReceiptWriter;
 import com.pluralsight.model.*;
 
 import java.math.BigDecimal;
-import java.sql.SQLOutput;
 import java.util.*;
 
 public class UserInterface {
@@ -128,13 +127,11 @@ public class UserInterface {
             // Uses list to create new topping for sandwich
             if (command >= 1 && command <= 6) {
             Topping selectedTopping = allToppings.getMeats().get(command-1);
-            Topping sandwichTopping = selectedTopping.createTopping(selectedTopping);
+            Topping sandwichTopping = selectedTopping.createTopping();
             sandwich.addTopping(sandwichTopping);
 
-            if (command!=0) {
-                isExtra = promptForBoolean("Would you like extra? (y/n): ");
-                sandwichTopping.setExtra(isExtra);
-            }
+            isExtra = promptForBoolean("Would you like extra? (y/n): ");
+            sandwichTopping.setExtra(isExtra);
             } else if (command!=0) {
                 System.out.println("Unknown Command! Try again.");
             }
@@ -157,7 +154,7 @@ public class UserInterface {
 
                 // Add topping
                 Topping selectedTopping = allToppings.getCheeses().get(command - 1);
-                Topping sandwichTopping = selectedTopping.createTopping(selectedTopping);
+                Topping sandwichTopping = selectedTopping.createTopping();
                 sandwich.addTopping(sandwichTopping);
 
                 isExtra = promptForBoolean("Would you like extra? (y/n): ");

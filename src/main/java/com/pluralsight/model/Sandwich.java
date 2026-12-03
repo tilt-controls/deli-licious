@@ -6,18 +6,16 @@ import java.util.ArrayList;
 public class Sandwich{
     private String breadType;
     private int size;
-    private ArrayList<Topping> toppings;
+    private final ArrayList<Topping> toppings;
     private boolean isToasted;
-    private BigDecimal price;
-    private ArrayList<Topping> sides;
+    private final ArrayList<Topping> sides;
 
     // Constructors
-    public Sandwich(String breadType, int size, ArrayList<Topping> toppings, boolean isToasted, BigDecimal price) {
+    public Sandwich(String breadType, int size, ArrayList<Topping> toppings, boolean isToasted) {
         this.breadType = breadType;
         this.size = size;
         this.toppings = toppings;
         this.isToasted = isToasted;
-        this.price = price;
         this.sides = new ArrayList<>();
     }
     public Sandwich() {
@@ -27,7 +25,7 @@ public class Sandwich{
 
     // Calculate prices
     public BigDecimal calculateTotal(Sandwich sandwich){
-        BigDecimal sandwichPrice = BigDecimal.ZERO;
+        BigDecimal sandwichPrice;
         if (sandwich.getSize() == 4) {
             sandwichPrice = new BigDecimal("5.50");
         } else if (sandwich.getSize() == 8) {

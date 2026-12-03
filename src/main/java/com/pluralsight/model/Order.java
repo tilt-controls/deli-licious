@@ -5,10 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Order {
-    private List<Drink> drinks = new ArrayList<>();
-    private List<Sandwich> sandwiches = new ArrayList<>();
-    private List<Chips> chips = new ArrayList<>();
-    private BigDecimal total;
+    private final List<Drink> drinks = new ArrayList<>();
+    private final List<Sandwich> sandwiches = new ArrayList<>();
+    private final List<Chips> chips = new ArrayList<>();
 
     public Order() {
     }

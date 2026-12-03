@@ -5,11 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AllToppings {
-    private List<Topping> meats = new ArrayList<>();
-    private List<Topping> cheeses = new ArrayList<>();
-    private List<Topping> regularToppings = new ArrayList<>();
-    private List<Topping> sauces = new ArrayList<>();
-    private List<Topping> sides = new ArrayList<>();
+    private final List<Topping> meats = new ArrayList<>();
+    private final List<Topping> cheeses = new ArrayList<>();
+    private final List<Topping> regularToppings = new ArrayList<>();
+    private final List<Topping> sauces = new ArrayList<>();
+    private final List<Topping> sides = new ArrayList<>();
 
     public AllToppings() {
 

@@ -3,9 +3,9 @@ package com.pluralsight.model;
 import java.math.BigDecimal;
 
 public class Drink {
-    private String drinkSize;
-    private String flavor;
-    private BigDecimal price;
+    private final String drinkSize;
+    private final String flavor;
+    private final BigDecimal price;
 
     public Drink(String size, String flavor) {
         this.drinkSize = size.trim();
