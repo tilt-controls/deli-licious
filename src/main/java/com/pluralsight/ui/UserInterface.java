@@ -276,6 +276,11 @@ public class UserInterface {
 
     // FINALIZE ORDER
     public void runCheckoutScreen(Order order) {
+        if (order.isEmpty()) {
+            System.out.println("There is no order! Returning to menu....");
+            runOrderScreen();
+            return;
+        }
         System.out.println("=== Order ===");
         order.displayOrder();
         System.out.println("TOTAL: $" + order.calculateTotal());
