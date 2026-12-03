@@ -27,7 +27,9 @@ public class UserInterface {
             switch (command) {
                 case 1 -> runOrderScreen();
 
-                case 0 -> System.out.println("Good Bye!");
+                case 0 -> {
+                    System.out.println("Good Bye!");
+                }
 
                 default -> System.out.println("Unknown Command! Try again.");
             }
@@ -54,9 +56,17 @@ public class UserInterface {
 
                 case 3-> runChipsScreen(order);
 
-                case 4 -> runCheckoutScreen(order);
+                case 4 -> {
+                    boolean checkoutCompleted = runCheckoutScreen(order);
+                    if (checkoutCompleted) {
+                        command = 0;
+                    }
+                }
 
-                case 0 -> System.out.println("Good Bye!");
+                case 0 -> {
+                    System.out.println("Good Bye!");
+                    return;
+                }
 
                 default -> System.out.println("Unknown Command! Try again.");
             }
@@ -275,24 +285,28 @@ public class UserInterface {
     }
 
     // FINALIZE ORDER
-    public void runCheckoutScreen(Order order) {
+    public boolean runCheckoutScreen(Order order) {
         if (order.isEmpty()) {
             System.out.println("There is no order! Returning to menu....");
-            runOrderScreen();
-            return;
+            return false;
         }
+
+        // Display order items
         System.out.println("=== Order ===");
         order.displayOrder();
         System.out.println("TOTAL: $" + order.calculateTotal());
+
+        // Ask if order should be saved
         boolean confirmOrCancel = promptForBoolean("Confirm or Cancel? (y/n): ");
         if (confirmOrCancel) {
             receiptWriter.saveReceipt(order);
             System.out.println("Confirmed!");
-            runHomeScreen();
         } else {
             System.out.println("Cancelled!");
-            runHomeScreen();
         }
+
+        pressEnterToContinue();
+        return true;
     }
 
     // MISCELLANEOUS
@@ -326,12 +340,15 @@ public class UserInterface {
             if (input.equalsIgnoreCase("y")) {
                 return true;
             }
-            if (input.isEmpty()) {
+            else if (input.equalsIgnoreCase("n")){
+                return false;
+            }
+            else if (input.isEmpty()) {
                 System.out.println("This can't be blank.");
             } else if (input.contains("|")) {
                 System.out.println("Please don't use the | character.");
-            } else {
-                return false;
+            }  else {
+                System.out.println("Invalid input! Enter y or n.");
             }
         }
     }
