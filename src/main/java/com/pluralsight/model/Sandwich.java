@@ -11,7 +11,7 @@ public class Sandwich{
     private BigDecimal price;
     private ArrayList<Topping> sides;
 
-
+    // Constructors
     public Sandwich(String breadType, int size, ArrayList<Topping> toppings, boolean isToasted, BigDecimal price) {
         this.breadType = breadType;
         this.size = size;
@@ -20,12 +20,12 @@ public class Sandwich{
         this.price = price;
         this.sides = new ArrayList<>();
     }
-
     public Sandwich() {
         this.toppings = new ArrayList<>();
         this.sides = new ArrayList<>();
     }
 
+    // Calculate prices
     public BigDecimal calculateTotal(Sandwich sandwich){
         BigDecimal sandwichPrice = BigDecimal.ZERO;
         if (sandwich.getSize() == 4) {
@@ -65,51 +65,30 @@ public class Sandwich{
         } return total;
     }
 
-
-    public void addTopping(Topping topping){
-        this.toppings.add(topping);
-    }
-
-    public String getBreadType() {
-        return breadType;
-    }
-
+    // Getters/setters
     public void setBreadType(String breadType) {
         this.breadType = breadType;
     }
-
     public int getSize() {
         return size;
     }
-
     public void setSize(int size) {
         this.size = size;
     }
-
     public ArrayList<Topping> getToppings() {
         return toppings;
     }
-
-    public void setToppings(ArrayList<Topping> toppings) {
-        this.toppings = toppings;
-    }
-
-    public boolean isToasted() {
-        return isToasted;
-    }
-
     public void setToasted(boolean toasted) {
         isToasted = toasted;
     }
-
     public BigDecimal getPrice() {
         return calculateTotal(this);
     }
 
-    public void setPrice(BigDecimal price) {
-        this.price = price;
+    // Add to sandwich
+    public void addTopping(Topping topping){
+        this.toppings.add(topping);
     }
-
     public void addSide(Topping topping){
         this.sides.add(topping);
     }

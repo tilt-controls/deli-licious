@@ -36,6 +36,7 @@ public class Order {
         return drinksTotal.add(sandwichTotal.add(chipsTotal));
     }
 
+    // Add items to order
     public void addDrink(Drink drink){
         this.drinks.add(drink);
     }
@@ -46,6 +47,7 @@ public class Order {
         this.chips.add(chips);
     }
 
+    // Get lists for receipt writer
     public List<Drink> getDrinks() {
         return drinks;
     }
@@ -56,6 +58,7 @@ public class Order {
         return chips;
     }
 
+    // Empty order conditional
     public boolean isEmpty() {
         return drinks.isEmpty() && sandwiches.isEmpty() && chips.isEmpty();
     }

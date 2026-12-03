@@ -27,9 +27,7 @@ public class UserInterface {
             switch (command) {
                 case 1 -> runOrderScreen();
 
-                case 0 -> {
-                    System.out.println("Good Bye!");
-                }
+                case 0 -> System.out.println("Good Bye!");
 
                 default -> System.out.println("Unknown Command! Try again.");
             }
@@ -83,11 +81,13 @@ public class UserInterface {
             System.out.println("2) 8\"");
             System.out.println("3) 12\"");
             command = promptForInt("Enter command number: ");
+
          switch (command) {
             case 1 -> sandwich.setSize(4);
             case 2 -> sandwich.setSize(8);
             case 3 -> sandwich.setSize(12);
             default -> System.out.println("Unknown Command! Try again.");
+
         } } while (command < 1 || command > 3);
     }
     public void runBreadScreen(Sandwich sandwich) {
@@ -100,13 +100,14 @@ public class UserInterface {
             System.out.println("3) Rye");
             System.out.println("4) Wrap");
             command = promptForInt("Enter number: ");
+
         switch (command) {
             case 1 -> sandwich.setBreadType("White");
             case 2 -> sandwich.setBreadType("Wheat");
             case 3 -> sandwich.setBreadType("Rye");
             case 4 -> sandwich.setBreadType("Wrap");
-            default -> System.out.println("Unknown Command! Try again.");
-        }
+            default -> System.out.println("Unknown Command! Try again.");}
+
         } while (command < 1 || command > 4);
     }
     public void runMeatsScreen(Sandwich sandwich) {
@@ -123,20 +124,21 @@ public class UserInterface {
             System.out.println("6) Bacon");
             System.out.println("0) Continue to Cheeses");
             command = promptForInt("Enter number: ");
+
+            // Uses list to create new topping for sandwich
             if (command >= 1 && command <= 6) {
             Topping selectedTopping = allToppings.getMeats().get(command-1);
             Topping sandwichTopping = selectedTopping.createTopping(selectedTopping);
             sandwich.addTopping(sandwichTopping);
+
             if (command!=0) {
                 isExtra = promptForBoolean("Would you like extra? (y/n): ");
-                if (isExtra) {
-                    sandwichTopping.setExtra(isExtra);
-                } else {
-                    sandwichTopping.setExtra(false);
-                }
-            } } else if (command!=0) {
+                sandwichTopping.setExtra(isExtra);
+            }
+            } else if (command!=0) {
                 System.out.println("Unknown Command! Try again.");
             }
+
         } while (command!=0);
     }
     public void runCheeseScreen(Sandwich sandwich) {
@@ -152,16 +154,16 @@ public class UserInterface {
             System.out.println("0) Continue to Toppings");
             command = promptForInt("Enter number: ");
             if (command >= 1 && command <= 4) {
-                Topping selectedTopping = allToppings.getCheeses().get(command-1);
+
+                // Add topping
+                Topping selectedTopping = allToppings.getCheeses().get(command - 1);
                 Topping sandwichTopping = selectedTopping.createTopping(selectedTopping);
                 sandwich.addTopping(sandwichTopping);
+
                 isExtra = promptForBoolean("Would you like extra? (y/n): ");
-            if (isExtra) {
                 sandwichTopping.setExtra(isExtra);
-            } else {
-                sandwichTopping.setExtra(false);
-            } }
-            else if (command!=0) {
+
+            } else if (command!=0) {
                 System.out.println("Unknown Command! Try again.");
             }
         } while (command!=0);
@@ -188,6 +190,7 @@ public class UserInterface {
             } else if (command!=0) {
                 System.out.println("Unknown Command! Try again.");
             }
+
         } while (command != 0);
     }
     public void runSaucesScreen(Sandwich sandwich) {
@@ -213,10 +216,12 @@ public class UserInterface {
         } while (command != 0);
     }
     public void runToastedScreen(Sandwich sandwich) {
+        System.out.println();
         System.out.println("=== Toasted ===");
         boolean isToasted = promptForBoolean("Would you like the sandwich toasted? (y/n): ");
         sandwich.setToasted(isToasted);
         System.out.println("One question left!");
+        System.out.println();
     }
     public void runSidesScreen(Sandwich sandwich) {
         int command;
@@ -259,7 +264,6 @@ public class UserInterface {
 
         // Sandwich toasted
         runToastedScreen(sandwich);
-        pressEnterToContinue();
 
         // Sandwich sides
         runSidesScreen(sandwich);
@@ -271,8 +275,10 @@ public class UserInterface {
                 System.out.println("Invalid drink size! Try again.");
                 drinkSize = promptForString("Drink size: ");
         }
+
         String drinkFlavor = promptForString("Drink flavor: ");
         Drink drink = new Drink(drinkSize, drinkFlavor);
+
         order.addDrink(drink);
         System.out.println("Drink added successfully!");
         pressEnterToContinue();
@@ -292,7 +298,8 @@ public class UserInterface {
         }
 
         // Display order items
-        System.out.println("=== Order ===");
+        System.out.println();
+        System.out.println("=== Checkout ===");
         order.displayOrder();
         System.out.println("TOTAL: $" + order.calculateTotal());
 

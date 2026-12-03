@@ -39,5 +39,4 @@ public class ReceiptWriter {
             throw new RuntimeException(e);
         }
     }
-
 }

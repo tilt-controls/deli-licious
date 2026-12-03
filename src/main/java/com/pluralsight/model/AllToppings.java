@@ -55,7 +55,7 @@ public class AllToppings {
                     new BigDecimal("0.75"), new BigDecimal("1.50"), new BigDecimal("2.25"),
                     new BigDecimal("0.30"), new BigDecimal("0.60"), new BigDecimal("0.90")));
 
-            // Regular Toppings
+            // REGULAR TOPPINGS
             regularToppings.add(new Topping("Lettuce"));
             regularToppings.add(new Topping("Peppers"));
             regularToppings.add(new Topping("Onions"));
@@ -81,23 +81,18 @@ public class AllToppings {
 
         }
 
-
     public List<Topping> getMeats() {
         return meats;
     }
-
     public List<Topping> getCheeses() {
         return cheeses;
     }
-
     public List<Topping> getRegularToppings() {
         return regularToppings;
     }
-
     public List<Topping> getSauces() {
         return sauces;
     }
-
     public List<Topping> getSides() {
         return sides;
     }
