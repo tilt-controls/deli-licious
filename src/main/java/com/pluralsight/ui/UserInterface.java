@@ -110,9 +110,7 @@ public class UserInterface {
             System.out.println("6) Bacon");
             System.out.println("0) Continue to Cheeses");
             command = promptForInt("Enter number: ");
-            if (command == 0) {
-                break;
-            }
+            if (command >= 1 && command <= 6) {
             sandwich.addTopping(allToppings.getMeats().get(command-1));
             if (command!=0) {
                 isExtra = promptForBoolean("Would you like extra? (y/n): ");
@@ -121,6 +119,8 @@ public class UserInterface {
                 } else {
                     allToppings.getMeats().get(command - 1).setExtra(false);
                 }
+            } } else if (command!=0) {
+                System.out.println("Unknown Command! Try again.");
             }
         } while (command!=0);
     }
@@ -136,15 +136,16 @@ public class UserInterface {
             System.out.println("4) Swiss");
             System.out.println("0) Continue to Toppings");
             command = promptForInt("Enter number: ");
-            if (command == 0) {
-                break;
-            }
+            if (command >= 1 && command <= 4) {
             isExtra = promptForBoolean("Would you like extra? (y/n): ");
             sandwich.addTopping(allToppings.getCheeses().get(command-1));
             if (isExtra) {
                 allToppings.getCheeses().get(command-1).setExtra(isExtra);
             } else {
                 allToppings.getCheeses().get(command-1).setExtra(false);
+            } }
+            else if (command!=0) {
+                System.out.println("Unknown Command! Try again.");
             }
         } while (command!=0);
     }
