@@ -1,4 +1,5 @@
 package com.pluralsight.ui;
+import com.pluralsight.data.ReceiptWriter;
 import com.pluralsight.model.*;
 
 import java.math.BigDecimal;
@@ -8,6 +9,7 @@ import java.util.*;
 public class UserInterface {
     static Scanner scanner = new Scanner(System.in);
     static AllToppings allToppings = new AllToppings();
+    static ReceiptWriter receiptWriter = new ReceiptWriter();
 
     public UserInterface() {
     }
@@ -279,6 +281,7 @@ public class UserInterface {
         System.out.println("TOTAL: $" + order.calculateTotal());
         boolean confirmOrCancel = promptForBoolean("Confirm or Cancel? (y/n): ");
         if (confirmOrCancel) {
+            receiptWriter.saveReceipt(order);
             System.out.println("Confirmed!");
             runHomeScreen();
         } else {

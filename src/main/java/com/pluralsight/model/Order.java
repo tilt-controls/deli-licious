@@ -51,4 +51,16 @@ public class Order {
     public void addChips(Chips chips){
         this.chips.add(chips);
     }
+
+    public List<Drink> getDrinks() {
+        return drinks;
+    }
+
+    public List<Sandwich> getSandwiches() {
+        return sandwiches;
+    }
+
+    public List<Chips> getChips() {
+        return chips;
+    }
 }

@@ -9,11 +9,5 @@ public class App {
         UserInterface ui = new UserInterface();
 
         ui.runHomeScreen();
-
-//        Drink drink = new Drink("small", "dr pepper");
-//        System.out.println("drink price: " + drink.getPrice());
-//        Order order = new Order();
-//        order.addDrink(drink);
-//        System.out.println("Total: " + order.calculateTotal());
     }
 }
