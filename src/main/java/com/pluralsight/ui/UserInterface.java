@@ -1,7 +1,6 @@
 package com.pluralsight.ui;
 import com.pluralsight.data.ReceiptWriter;
 import com.pluralsight.model.*;
-
 import java.math.BigDecimal;
 import java.util.*;
 
@@ -35,6 +34,7 @@ public class UserInterface {
     public void runOrderScreen() {
         int command;
         Order order = new Order();
+        List<OrderHistory> orderHistory = new ArrayList<>();
         do {
             System.out.println();
             System.out.println("=== Order ===");
@@ -47,14 +47,14 @@ public class UserInterface {
             command = promptForInt("Enter a command: ");
 
             switch (command) {
-                case 1 -> runSandwichScreen(order);
+                case 1 -> runSandwichScreen(order, orderHistory);
 
-                case 2 -> runDrinkScreen(order);
+                case 2 -> runDrinkScreen(order, orderHistory);
 
-                case 3-> runChipsScreen(order);
+                case 3-> runChipsScreen(order, orderHistory);
 
                 case 4 -> {
-                    boolean checkoutCompleted = runCheckoutScreen(order);
+                    boolean checkoutCompleted = runCheckoutScreen(order, orderHistory);
                     if (checkoutCompleted) {
                         command = 0;
                     }
@@ -238,7 +238,7 @@ public class UserInterface {
     }
 
     // ORDER ITEMS
-    public void runSandwichScreen(Order order) {
+    public void runSandwichScreen(Order order, List<OrderHistory> orderHistory) {
         Sandwich sandwich = new Sandwich();
 
         // Sandwich size
@@ -265,8 +265,9 @@ public class UserInterface {
         // Sandwich sides
         runSidesScreen(sandwich);
         order.addSandwich(sandwich);
+        orderHistory.add(sandwich);
     }
-    public void runDrinkScreen(Order order) {
+    public void runDrinkScreen(Order order, List<OrderHistory> orderHistory) {
         String drinkSize = promptForString("Drink size: ");
         while (!drinkSize.equalsIgnoreCase("small") && !drinkSize.equalsIgnoreCase("medium") && !drinkSize.equalsIgnoreCase("large")) {
                 System.out.println("Invalid drink size! Try again.");
@@ -277,18 +278,20 @@ public class UserInterface {
         Drink drink = new Drink(drinkSize, drinkFlavor);
 
         order.addDrink(drink);
+        orderHistory.add(drink);
         System.out.println("Drink added successfully!");
         pressEnterToContinue();
     }
-    public void runChipsScreen(Order order) {
+    public void runChipsScreen(Order order, List<OrderHistory> orderHistory) {
         String chipType = promptForString("Chips type: ");
         Chips chips = new Chips(chipType, new BigDecimal("1.50"));
         order.addChips(chips);
+        orderHistory.add(chips);
         pressEnterToContinue();
     }
 
     // FINALIZE ORDER
-    public boolean runCheckoutScreen(Order order) {
+    public boolean runCheckoutScreen(Order order, List<OrderHistory> orderHistory) {
         if (order.isEmpty()) {
             System.out.println("There is no order! Returning to menu....");
             return false;

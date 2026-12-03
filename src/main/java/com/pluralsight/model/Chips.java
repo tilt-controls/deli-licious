@@ -2,9 +2,9 @@ package com.pluralsight.model;
 
 import java.math.BigDecimal;
 
-public class Chips {
-    private String chipType;
-    private BigDecimal price;
+public class Chips implements OrderHistory{
+    private final String chipType;
+    private final BigDecimal price;
 
     public Chips(String type, BigDecimal price) {
         this.chipType = type;

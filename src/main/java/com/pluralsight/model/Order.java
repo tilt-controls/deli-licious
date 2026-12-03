@@ -8,15 +8,14 @@ public class Order {
     private final List<Drink> drinks = new ArrayList<>();
     private final List<Sandwich> sandwiches = new ArrayList<>();
     private final List<Chips> chips = new ArrayList<>();
+    private final List<OrderHistory> orderHistory = new ArrayList<>();
 
     public Order() {
     }
 
     public void displayOrder() {
         System.out.println("===Your Items===");
-        sandwiches.forEach(System.out::println);
-        chips.forEach(System.out::println);
-        drinks.forEach(System.out::println);
+        orderHistory.forEach(System.out::println);
     }
 
     public BigDecimal calculateTotal() {
@@ -38,12 +37,15 @@ public class Order {
     // Add items to order
     public void addDrink(Drink drink){
         this.drinks.add(drink);
+        this.orderHistory.add(drink);
     }
     public void addSandwich(Sandwich sandwich){
         this.sandwiches.add(sandwich);
+        this.orderHistory.add(sandwich);
     }
     public void addChips(Chips chips){
         this.chips.add(chips);
+        this.orderHistory.add(chips);
     }
 
     // Get lists for receipt writer

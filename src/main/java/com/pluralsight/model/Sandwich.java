@@ -3,7 +3,7 @@ package com.pluralsight.model;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 
-public class Sandwich{
+public class Sandwich implements OrderHistory{
     private String breadType;
     private int size;
     private final ArrayList<Topping> toppings;

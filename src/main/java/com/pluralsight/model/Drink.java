@@ -2,7 +2,7 @@ package com.pluralsight.model;
 
 import java.math.BigDecimal;
 
-public class Drink {
+public class Drink implements OrderHistory {
     private final String drinkSize;
     private final String flavor;
     private final BigDecimal price;
