@@ -1,7 +1,4 @@
 package com.pluralsight;
-
-import com.pluralsight.model.Drink;
-import com.pluralsight.model.Order;
 import com.pluralsight.ui.UserInterface;
 
 public class App {
