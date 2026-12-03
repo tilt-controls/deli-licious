@@ -111,13 +111,15 @@ public class UserInterface {
             System.out.println("0) Continue to Cheeses");
             command = promptForInt("Enter number: ");
             if (command >= 1 && command <= 6) {
-            sandwich.addTopping(allToppings.getMeats().get(command-1));
+            Topping selectedTopping = allToppings.getMeats().get(command-1);
+            Topping sandwichTopping = selectedTopping.createTopping(selectedTopping);
+            sandwich.addTopping(sandwichTopping);
             if (command!=0) {
                 isExtra = promptForBoolean("Would you like extra? (y/n): ");
                 if (isExtra) {
-                    allToppings.getMeats().get(command - 1).setExtra(isExtra);
+                    sandwichTopping.setExtra(isExtra);
                 } else {
-                    allToppings.getMeats().get(command - 1).setExtra(false);
+                    sandwichTopping.setExtra(false);
                 }
             } } else if (command!=0) {
                 System.out.println("Unknown Command! Try again.");
@@ -137,12 +139,14 @@ public class UserInterface {
             System.out.println("0) Continue to Toppings");
             command = promptForInt("Enter number: ");
             if (command >= 1 && command <= 4) {
-            isExtra = promptForBoolean("Would you like extra? (y/n): ");
-            sandwich.addTopping(allToppings.getCheeses().get(command-1));
+                Topping selectedTopping = allToppings.getCheeses().get(command-1);
+                Topping sandwichTopping = selectedTopping.createTopping(selectedTopping);
+                sandwich.addTopping(sandwichTopping);
+                isExtra = promptForBoolean("Would you like extra? (y/n): ");
             if (isExtra) {
-                allToppings.getCheeses().get(command-1).setExtra(isExtra);
+                sandwichTopping.setExtra(isExtra);
             } else {
-                allToppings.getCheeses().get(command-1).setExtra(false);
+                sandwichTopping.setExtra(false);
             } }
             else if (command!=0) {
                 System.out.println("Unknown Command! Try again.");

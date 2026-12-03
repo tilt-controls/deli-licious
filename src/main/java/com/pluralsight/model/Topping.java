@@ -24,6 +24,10 @@ public class Topping {
         this.extraPrice12 = extraPrice12;
     }
 
+    public Topping createTopping(Topping topping) {
+        return new Topping(toppingName, price4, price8, price12, extraPrice4, extraPrice8, extraPrice12);
+    }
+
     public boolean isExtra() {
         return isExtra;
     }
