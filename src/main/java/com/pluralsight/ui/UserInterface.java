@@ -59,7 +59,7 @@ public class UserInterface {
                 }
 
                 case 0 -> {
-                    System.out.println("Good Bye!");
+                    System.out.println("Cancelling Order!");
                     return;
                 }
 
@@ -302,12 +302,15 @@ public class UserInterface {
                         case 1 -> drink.setDrinkSize("Small");
                         case 2 -> drink.setDrinkSize("Medium");
                         case 3 -> drink.setDrinkSize("Large");
+
                     }
+                    order.addDrink(drink);
+                    System.out.println("Drink added successfully!");
+                    pressEnterToContinue();
+                } else {
+                    System.out.println("Invalid command! Try again.");
                 }
 
-                order.addDrink(drink);
-                System.out.println("Drink added successfully!");
-                pressEnterToContinue();
             } else{
                 System.out.println("Invalid command! Try again.");
             }

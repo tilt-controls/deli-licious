@@ -1,0 +1,20 @@
+=== Receipt ===
+20261203-234235
+
+---SANDWICH---
+Bread: Wheat
+Size: 8"
+Toasted: Yes
+Toppings: [Steak [extra], Provolone [extra], Lettuce, Peppers, Mayo, Mayo]
+Sides: []
+Price: $12.10
+---DRINK---
+Flavor: Coke
+Size: Large
+Price: $3.00
+---CHIPS---
+Type: Doritos
+Price: $1.50
+
+Total: $16.60
+===============================

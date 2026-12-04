@@ -1,0 +1,17 @@
+=== Receipt ===
+20261203-235016
+
+---DRINK---
+Flavor: Coke
+Size: Medium
+Price: $2.50
+---DRINK---
+Flavor: Coke
+Size: Small
+Price: $2.00
+---CHIPS---
+Type: Cheetos
+Price: $1.50
+
+Total: $6.00
+===============================

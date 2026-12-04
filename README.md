@@ -73,7 +73,7 @@ main
 
 ![The drinks screen](images/deli-drink-screen.png)
 
-![The chips screen](imagees/deli-chips-screen.png)
+![The chips screen](images/deli-chips-screen.png)
 
 ![The checkout screen](images/deli-checkout-screen.png)
 
