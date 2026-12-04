@@ -3,8 +3,8 @@ package com.pluralsight.model;
 import java.math.BigDecimal;
 
 public class Drink implements OrderHistory {
-    private final String drinkSize;
-    private final String flavor;
+    private String drinkSize;
+    private String flavor;
     private final BigDecimal price;
 
     public Drink(String size, String flavor) {
@@ -40,5 +40,10 @@ public class Drink implements OrderHistory {
     public String getFlavor() {
         return flavor;
     }
-
+    public void setDrinkSize(String drinkSize) {
+        this.drinkSize = drinkSize;
+    }
+    public void setFlavor(String flavor) {
+        this.flavor = flavor;
+    }
 }

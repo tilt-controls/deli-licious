@@ -3,12 +3,16 @@ package com.pluralsight.model;
 import java.math.BigDecimal;
 
 public class Chips implements OrderHistory{
-    private final String chipType;
-    private final BigDecimal price;
+    private String chipType;
+    private final BigDecimal price = new BigDecimal("1.50");
 
-    public Chips(String type, BigDecimal price) {
-        this.chipType = type;
-        this.price = price;
+    public Chips(String chipType) {
+        this.chipType = chipType;
+    }
+    public Chips() {}
+
+    public void setChipType(String chipType) {
+        this.chipType = chipType;
     }
 
     public BigDecimal getPrice() {

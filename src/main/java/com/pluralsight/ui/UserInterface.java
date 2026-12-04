@@ -283,11 +283,32 @@ public class UserInterface {
         pressEnterToContinue();
     }
     public void runChipsScreen(Order order, List<OrderHistory> orderHistory) {
-        String chipType = promptForString("Chips type: ");
-        Chips chips = new Chips(chipType, new BigDecimal("1.50"));
-        order.addChips(chips);
-        orderHistory.add(chips);
-        pressEnterToContinue();
+        int command;
+        do {
+            System.out.println();
+            System.out.println("=== Chips ===");
+            System.out.println("1) Doritos");
+            System.out.println("2) Lays");
+            System.out.println("3) Cheetos");
+            command = promptForInt("Enter number: ");
+
+            if (command >= 1 && command <= 3) {
+                Chips chips = new Chips();
+
+                switch (command) {
+                    case 1 -> chips.setChipType("Doritos");
+                    case 2 -> chips.setChipType("Lays");
+                    case 3 -> chips.setChipType("Cheetos");
+                }
+                order.addChips(chips);
+                orderHistory.add(chips);
+                System.out.println("Chips added successfully!");
+                pressEnterToContinue();
+            } else{
+            System.out.println("Invalid command! Try again.");
+        }
+            } while (command < 1 || command > 3);
+
     }
 
     // FINALIZE ORDER
