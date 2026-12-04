@@ -24,6 +24,6 @@ public class Chips implements OrderHistory{
         return """
                ---CHIPS---
                Chips: %s
-               Price: %.2f""".formatted(chipType, price);
+               Price: $%.2f""".formatted(chipType, price);
     }
 }

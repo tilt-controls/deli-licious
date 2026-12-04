@@ -1,7 +1,6 @@
 package com.pluralsight.ui;
 import com.pluralsight.data.ReceiptWriter;
 import com.pluralsight.model.*;
-import java.math.BigDecimal;
 import java.util.*;
 
 public class UserInterface {
@@ -34,7 +33,6 @@ public class UserInterface {
     public void runOrderScreen() {
         int command;
         Order order = new Order();
-        List<OrderHistory> orderHistory = new ArrayList<>();
         do {
             System.out.println();
             System.out.println("=== Order ===");
@@ -47,14 +45,14 @@ public class UserInterface {
             command = promptForInt("Enter a command: ");
 
             switch (command) {
-                case 1 -> runSandwichScreen(order, orderHistory);
+                case 1 -> runSandwichScreen(order);
 
-                case 2 -> runDrinkScreen(order, orderHistory);
+                case 2 -> runDrinkScreen(order);
 
-                case 3-> runChipsScreen(order, orderHistory);
+                case 3-> runChipsScreen(order);
 
                 case 4 -> {
-                    boolean checkoutCompleted = runCheckoutScreen(order, orderHistory);
+                    boolean checkoutCompleted = runCheckoutScreen(order);
                     if (checkoutCompleted) {
                         command = 0;
                     }
@@ -238,7 +236,7 @@ public class UserInterface {
     }
 
     // ORDER ITEMS
-    public void runSandwichScreen(Order order, List<OrderHistory> orderHistory) {
+    public void runSandwichScreen(Order order) {
         Sandwich sandwich = new Sandwich();
 
         // Sandwich size
@@ -265,9 +263,8 @@ public class UserInterface {
         // Sandwich sides
         runSidesScreen(sandwich);
         order.addSandwich(sandwich);
-        orderHistory.add(sandwich);
     }
-    public void runDrinkScreen(Order order, List<OrderHistory> orderHistory) {
+    public void runDrinkScreen(Order order) {
         int command;
         do {
             System.out.println();
@@ -304,7 +301,6 @@ public class UserInterface {
                 }
 
                 order.addDrink(drink);
-                orderHistory.add(drink);
                 System.out.println("Drink added successfully!");
                 pressEnterToContinue();
             } else{
@@ -315,7 +311,7 @@ public class UserInterface {
 
 
     }
-    public void runChipsScreen(Order order, List<OrderHistory> orderHistory) {
+    public void runChipsScreen(Order order) {
         int command;
         do {
             System.out.println();
@@ -334,7 +330,6 @@ public class UserInterface {
                     case 3 -> chips.setChipType("Cheetos");
                 }
                 order.addChips(chips);
-                orderHistory.add(chips);
                 System.out.println("Chips added successfully!");
                 pressEnterToContinue();
             } else{
@@ -345,7 +340,7 @@ public class UserInterface {
     }
 
     // FINALIZE ORDER
-    public boolean runCheckoutScreen(Order order, List<OrderHistory> orderHistory) {
+    public boolean runCheckoutScreen(Order order) {
         if (order.isEmpty()) {
             System.out.println("There is no order! Returning to menu....");
             return false;
