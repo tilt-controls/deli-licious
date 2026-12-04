@@ -130,6 +130,9 @@ public class UserInterface {
 
             isExtra = promptForBoolean("Would you like extra? (y/n): ");
             sandwichTopping.setExtra(isExtra);
+            if (isExtra) {
+                sandwichTopping.setToppingName(sandwichTopping + " [extra]");
+            }
             } else if (command!=0) {
                 System.out.println("Unknown Command! Try again.");
             }
@@ -157,7 +160,9 @@ public class UserInterface {
 
                 isExtra = promptForBoolean("Would you like extra? (y/n): ");
                 sandwichTopping.setExtra(isExtra);
-
+                if (isExtra) {
+                    sandwichTopping.setToppingName(sandwichTopping + " [extra]");
+                }
             } else if (command!=0) {
                 System.out.println("Unknown Command! Try again.");
             }

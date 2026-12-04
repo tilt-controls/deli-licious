@@ -3,7 +3,7 @@ package com.pluralsight.model;
 import java.math.BigDecimal;
 
 public class Topping {
-    private final String toppingName;
+    private String toppingName;
     private BigDecimal price4;
     private BigDecimal price8;
     private BigDecimal price12;
@@ -60,6 +60,10 @@ public class Topping {
     }
     public void setExtra(boolean extra) {
         isExtra = extra;
+    }
+
+    public void setToppingName(String toppingName) {
+        this.toppingName = toppingName;
     }
 
     @Override
