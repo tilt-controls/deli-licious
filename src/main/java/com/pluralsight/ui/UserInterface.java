@@ -268,19 +268,52 @@ public class UserInterface {
         orderHistory.add(sandwich);
     }
     public void runDrinkScreen(Order order, List<OrderHistory> orderHistory) {
-        String drinkSize = promptForString("Drink size: ");
-        while (!drinkSize.equalsIgnoreCase("small") && !drinkSize.equalsIgnoreCase("medium") && !drinkSize.equalsIgnoreCase("large")) {
-                System.out.println("Invalid drink size! Try again.");
-                drinkSize = promptForString("Drink size: ");
-        }
+        int command;
+        do {
+            System.out.println();
+            System.out.println("=== Flavors ===");
+            System.out.println("1) Coke");
+            System.out.println("2) Sprite");
+            System.out.println("3) Dr. Pepper");
+            System.out.println("4) Rootbeer");
+            System.out.println("5) Blue Powerade");
+            command = promptForInt("Enter number: ");
 
-        String drinkFlavor = promptForString("Drink flavor: ");
-        Drink drink = new Drink(drinkSize, drinkFlavor);
+            if (command >= 1 && command <= 5) {
+                Drink drink = new Drink();
 
-        order.addDrink(drink);
-        orderHistory.add(drink);
-        System.out.println("Drink added successfully!");
-        pressEnterToContinue();
+                switch (command) {
+                    case 1 -> drink.setFlavor("Coke");
+                    case 2 -> drink.setFlavor("Sprite");
+                    case 3 -> drink.setFlavor("Dr. Pepper");
+                    case 4 -> drink.setFlavor("Rootbeer");
+                    case 5 -> drink.setFlavor("Blue Powerade");
+                }
+                System.out.println("=== Size ===");
+                System.out.println("1) Small");
+                System.out.println("2) Medium");
+                System.out.println("3) Large");
+                command = promptForInt("Enter number: ");
+
+                if (command >= 1 && command <= 3) {
+                    switch (command) {
+                        case 1 -> drink.setDrinkSize("Small");
+                        case 2 -> drink.setDrinkSize("Medium");
+                        case 3 -> drink.setDrinkSize("Large");
+                    }
+                }
+
+                order.addDrink(drink);
+                orderHistory.add(drink);
+                System.out.println("Drink added successfully!");
+                pressEnterToContinue();
+            } else{
+                System.out.println("Invalid command! Try again.");
+            }
+        } while (command < 1 || command > 3);
+
+
+
     }
     public void runChipsScreen(Order order, List<OrderHistory> orderHistory) {
         int command;

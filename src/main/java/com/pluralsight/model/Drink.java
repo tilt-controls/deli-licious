@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 public class Drink implements OrderHistory {
     private String drinkSize;
     private String flavor;
-    private final BigDecimal price;
+    private BigDecimal price;
 
     public Drink(String size, String flavor) {
         this.drinkSize = size.trim();
@@ -21,6 +21,7 @@ public class Drink implements OrderHistory {
             this.price = new BigDecimal("0.00");
         }
     }
+    public Drink() {}
 
     @Override
     public String toString() {
@@ -32,7 +33,15 @@ public class Drink implements OrderHistory {
     }
 
     public BigDecimal getPrice() {
-        return price;
+        if (getSize().equalsIgnoreCase("small")) {
+            this.price = new BigDecimal("2.00");
+        } else if (getSize().equalsIgnoreCase("medium")) {
+            this.price = new BigDecimal("2.50");
+        } else if (getSize().equalsIgnoreCase("large")) {
+            this.price = new BigDecimal("3.00");
+        } else {
+            this.price = new BigDecimal("0.00");
+        } return this.price;
     }
     public String getSize() {
         return drinkSize;
