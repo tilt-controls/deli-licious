@@ -7,20 +7,6 @@ public class Drink implements OrderHistory {
     private String flavor;
     private BigDecimal price;
 
-    public Drink(String size, String flavor) {
-        this.drinkSize = size.trim();
-        this.flavor = flavor.trim();
-
-        if (size.equalsIgnoreCase("small")) {
-            this.price = new BigDecimal("2.00");
-        } else if (size.equalsIgnoreCase("medium")) {
-            this.price = new BigDecimal("2.50");
-        } else if (size.equalsIgnoreCase("large")) {
-            this.price = new BigDecimal("3.00");
-        } else {
-            this.price = new BigDecimal("0.00");
-        }
-    }
     public Drink() {}
 
     @Override

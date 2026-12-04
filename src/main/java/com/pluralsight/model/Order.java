@@ -49,15 +49,6 @@ public class Order {
     }
 
     // Get lists for receipt writer
-    public List<Drink> getDrinks() {
-        return drinks;
-    }
-    public List<Sandwich> getSandwiches() {
-        return sandwiches;
-    }
-    public List<Chips> getChips() {
-        return chips;
-    }
     public List<OrderHistory> getOrderHistory() {
         return orderHistory;
     }

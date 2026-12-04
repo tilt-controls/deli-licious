@@ -6,9 +6,6 @@ public class Chips implements OrderHistory{
     private String chipType;
     private final BigDecimal price = new BigDecimal("1.50");
 
-    public Chips(String chipType) {
-        this.chipType = chipType;
-    }
     public Chips() {}
 
     public void setChipType(String chipType) {

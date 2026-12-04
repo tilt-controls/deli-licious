@@ -381,19 +381,6 @@ public class UserInterface {
             }
         }
     }
-    public static String promptForString(String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            String input = scanner.nextLine().trim();
-            if (input.isEmpty()) {
-                System.out.println("This can't be blank.");
-            } else if (input.contains("|")) {
-                System.out.println("Please don't use the | character.");
-            } else {
-                return input;
-            }
-        }
-    }
     public static boolean promptForBoolean(String prompt) {
         while (true) {
             System.out.print(prompt);
