@@ -58,6 +58,9 @@ public class Order {
     public List<Chips> getChips() {
         return chips;
     }
+    public List<OrderHistory> getOrderHistory() {
+        return orderHistory;
+    }
 
     // Empty order conditional
     public boolean isEmpty() {

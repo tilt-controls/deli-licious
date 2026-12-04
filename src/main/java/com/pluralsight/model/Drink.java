@@ -27,7 +27,7 @@ public class Drink implements OrderHistory {
     public String toString() {
         return """
                 ---DRINK---
-                Drink: %s
+                Flavor: %s
                 Size: %s
                 Price: $%.2f""".formatted(getFlavor(), getSize(), getPrice());
     }

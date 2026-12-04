@@ -23,7 +23,7 @@ public class Chips implements OrderHistory{
     public String toString() {
         return """
                ---CHIPS---
-               Chips: %s
+               Type: %s
                Price: $%.2f""".formatted(chipType, price);
     }
 }

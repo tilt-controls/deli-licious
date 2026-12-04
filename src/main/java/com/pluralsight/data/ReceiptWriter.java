@@ -1,8 +1,6 @@
 package com.pluralsight.data;
-import com.pluralsight.model.Chips;
-import com.pluralsight.model.Drink;
-import com.pluralsight.model.Order;
-import com.pluralsight.model.Sandwich;
+import com.pluralsight.model.*;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.io.*;
@@ -19,18 +17,12 @@ public class ReceiptWriter {
             writer.newLine();
             writer.write(formattedDate);
             writer.newLine();
-            for (Sandwich sandwich : order.getSandwiches()) {
-                writer.write(sandwich.toString());
+            writer.newLine();
+            for (OrderHistory item : order.getOrderHistory()) {
+                writer.write(item.toString());
                 writer.newLine();
-            }writer.newLine();
-            for (Chips chips : order.getChips()) {
-                writer.write(chips.toString());
-                writer.newLine();
-            } writer.newLine();
-            for  (Drink drink : order.getDrinks()) {
-                writer.write(drink.toString());
-                writer.newLine();
-            }writer.newLine();
+            }
+            writer.newLine();
             writer.write("Total: $" + order.calculateTotal());
             writer.newLine();
             writer.write("===============================");
